@@ -1,0 +1,58 @@
+rule_id,rule_name,display_order,table_type,account_type,account_sub_type,data_type,formula
+IS001,Revenue,1,ProfitAndLoss,,,Direct,
+IS002,Cost of Goods Sold (COGS),2,ProfitAndLoss,,,Direct,
+IS003,Gross Profit,3,ProfitAndLoss,,,Indirect,([IS001] - [IS002]) * [IS002] / [IS002]
+IS004,"Selling, General & Administrative Expenses (SG&A)",4,ProfitAndLoss,,,Direct,
+IS005,Depreciation & Amortization (D&A),5,ProfitAndLoss,,,Direct,
+IS006,Other Operating Income,6,ProfitAndLoss,,,Direct,
+IS007,Other Operating Expense,7,ProfitAndLoss,,,Direct,
+IS008,Operating Profit,9,ProfitAndLoss,,,Indirect,[IS001] - [IS002] - [IS004] - [IS005] + [IS006] - [IS007]
+IS009,Interest Expense,10,ProfitAndLoss,,,Direct,
+IS010,Tax,11,ProfitAndLoss,,,Direct,
+IS011,Net Profit,12,ProfitAndLoss,,,Direct,
+IS012,Other P&L,13,ProfitAndLoss,,,Indirect,- ([IS008] - [IS009] - [IS010] - [IS011])
+IS013,Operating Expenses,8,ProfitAndLoss,,,Indirect,[IS004] + [IS005] + [IS007]
+BS001,Total Current Assets,14,BalanceSheet,,,Direct,
+BS002,Cash,15,BalanceSheet,,,Direct,
+BS003,Accounts Receivables,16,BalanceSheet,,,Direct,
+BS004,Inventories,17,BalanceSheet,,,Direct,
+BS005,Other Current Assets,18,BalanceSheet,,,Indirect,[BS001] - [BS002] - [BS003] - [BS004]
+BS006,Total Non-Current Assets,19,BalanceSheet,,,Direct,
+BS007,Fixed Assets,20,BalanceSheet,,,Direct,
+BS008,Other Non-Current Assets,21,BalanceSheet,,,Indirect,[BS006] - [BS007]
+BS009,Total Current Liabilities,22,BalanceSheet,,,Direct,
+BS010,Accounts Payable,23,BalanceSheet,,,Direct,
+BS011,Short-Term Debt,24,BalanceSheet,,,Direct,
+BS012,Other Current Liabilities,25,BalanceSheet,,,Indirect,[BS009] - [BS010] - [BS011]
+BS013,Total Non-Current Liabilities,26,BalanceSheet,,,Direct,
+BS014,Long-Term Debt,27,BalanceSheet,,,Direct,
+BS015,Other Non-Current Liabilities,28,BalanceSheet,,,Indirect,[BS013] - [BS014]
+BS016,Total Assets,29,BalanceSheet,,,Direct,
+BS017,Total Liabilities,30,BalanceSheet,,,Direct,
+BS018,Total Equity (Net Worth),31,BalanceSheet,,,Direct,
+FR101,Revenue Growth (YoY),1,Ratios,Profitability,,Indirect,([IS001] / [${prev}IS001]) - 1
+FR102,Gross Profit Margin,2,Ratios,Profitability,,Indirect,[IS003] / [IS001]
+FR103,Operating Profit Margin,3,Ratios,Profitability,,Indirect,[IS008] / [IS001]
+FR104,Net Profit Margin,4,Ratios,Profitability,,Indirect,[IS011] / [IS001]
+FR105,Profitability Trend (YoY),5,Ratios,Profitability,,Indirect,([IS011] / [${prev}IS011]) - 1
+FR106,EBITDA,6,Ratios,Profitability,,Indirect,[IS011] + [IS009] + [IS010] + [IS005]
+FR107,Total Equity (Net Worth),7,Ratios,Profitability,,Indirect,[BS018]
+FR108,ROA,8,Ratios,Profitability,,Indirect,[IS011] / [BS016]
+FR109,ROE,9,Ratios,Profitability,,Indirect,[IS011] / [BS018]
+FR201,Asset Trend (YoY),10,Ratios,Liquidity,,Indirect,([BS016] / [${prev}BS016]) - 1
+FR202,Current to Total Assets,11,Ratios,Liquidity,,Indirect,[BS001] / [BS016]
+FR203,Current Ratio,12,Ratios,Liquidity,,Indirect,[BS001] / [BS009]
+FR204,Quick Ratio,13,Ratios,Liquidity,,Indirect,([BS002] + [BS003]) / [BS009]
+FR301,Cash Conversion Cycle (months),14,Ratios,Efficiency,,Indirect,"(
+   (AVERAGE([BS004], [${prev}BS004]) / [IS002])
+   + (AVERAGE([BS003], [${prev}BS003]) / [IS001])
+   - (AVERAGE([BS010], [${prev}BS010]) / [IS002])
+) * (365/12)"
+FR302,Total Asset Turnover,18,Ratios,Efficiency,,Indirect,"[IS001] / AVERAGE([BS016], [${prev}BS016])"
+FR303,Operating Expense Ratio,19,Ratios,Efficiency,,Indirect,([IS013] - [IS005]) / [IS001]
+FR304,Receivables Holding Period (months),15,Ratios,Efficiency,,Indirect,"(AVERAGE([BS003], [${prev}BS003]) / [IS001]) * (365/12)"
+FR305,Inventory Holding Period (months),16,Ratios,Efficiency,,Indirect,"(AVERAGE([BS004], [${prev}BS004]) / [IS002]) * (365/12)"
+FR306,Payables Holding Period (months),17,Ratios,Efficiency,,Indirect,"(AVERAGE([BS010], [${prev}BS010]) / [IS002]) * (365/12)"
+FR401,Total Debt to Assets,20,Ratios,Solvency,,Indirect,([BS011] + [BS014]) / [BS016]
+FR402,Total Liabilities to Assets,21,Ratios,Solvency,,Indirect,[BS017] / [BS016]
+FR403,Debt Service Coverage Ratio,22,Ratios,Solvency,,Indirect,([FR106] - [IS010]) / ([IS009] + [BS011])
