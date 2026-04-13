@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, ScanSearch } from 'lucide-react';
 import {
     Table,
     TableBody,
@@ -9,12 +9,20 @@ import {
     TableRow,
 } from './ui/Table';
 
+export interface PdfLocation {
+    top: number;    // % from top of image
+    left: number;   // % from left of image
+    width: number;  // % width of image
+    height: number; // % height of image
+}
+
 interface SpreadingSourceLine {
     id: string;
     description: string;
     periodValues: number[];
     match?: number;
     notes?: number[];
+    pdfLocation?: PdfLocation;
 }
 
 export interface SpreadingRowItem {
@@ -31,9 +39,11 @@ interface SpreadingTableProps {
     data: SpreadingRowItem[];
     onToggleExpand?: (id: string) => void;
     isLoading?: boolean;
+    onSourceLineClick?: (lineId: string, location: PdfLocation) => void;
+    activeHighlightId?: string | null;
 }
 
-export function SpreadingTable({ data, onToggleExpand }: SpreadingTableProps) {
+export function SpreadingTable({ data, onToggleExpand, onSourceLineClick, activeHighlightId }: SpreadingTableProps) {
     const periods = ['Q1 2023', 'Q2 2023', 'Q3 2023', 'Q4 2023'];
 
     const renderRow = (row: SpreadingRowItem, level: number = 0) => {
@@ -73,29 +83,45 @@ export function SpreadingTable({ data, onToggleExpand }: SpreadingTableProps) {
                 {row.isExpanded && row.subRows && row.subRows.map(subRow => renderRow(subRow, level + 1))}
 
                 {/* Source Lines (Leaf Children) */}
-                {row.isExpanded && row.sourceLines && row.sourceLines.map(line => (
-                    <TableRow key={line.id} className="bg-slate-50/30 hover:bg-slate-100/50 border-0">
-                        <TableCell></TableCell>
-                        <TableCell className="py-1.5 text-xs text-slate-500 flex items-center" style={{ paddingLeft: `${paddingLeft + 2.5}rem` }}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mr-2 shrink-0"></span>
-                            {line.description}
-                        </TableCell>
-                        <TableCell className="py-1.5 text-right">
-                            {(line.notes && line.notes.length > 0) ? (
-                                <div className="flex justify-end gap-1 flex-wrap">
-                                    {line.notes?.map(n => (
-                                        <span key={`n-${n}`} className="bg-yellow-50 text-yellow-700 px-1.5 rounded border border-yellow-200 text-[10px] shadow-sm">{n}</span>
-                                    ))}
-                                </div>
-                            ) : null}
-                        </TableCell>
-                        {line.periodValues.map((val, idx) => (
-                            <TableCell key={idx} className="py-1.5 text-right font-mono text-xs text-slate-500 border-l border-slate-100">
-                                {val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                {row.isExpanded && row.sourceLines && row.sourceLines.map(line => {
+                    const isActive = line.id === activeHighlightId;
+                    const isTraceable = !!line.pdfLocation;
+                    return (
+                        <TableRow
+                            key={line.id}
+                            className={`group border-0 transition-colors ${isTraceable ? 'cursor-pointer' : ''} ${isActive ? 'bg-amber-50 hover:bg-amber-100/70' : 'bg-slate-50/30 hover:bg-slate-100/50'}`}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (isTraceable && onSourceLineClick) {
+                                    onSourceLineClick(line.id, line.pdfLocation!);
+                                }
+                            }}
+                        >
+                            <TableCell></TableCell>
+                            <TableCell className="py-1.5 text-xs text-slate-500 flex items-center" style={{ paddingLeft: `${paddingLeft + 2.5}rem` }}>
+                                <span className={`w-1.5 h-1.5 rounded-full mr-2 shrink-0 ${isActive ? 'bg-amber-500' : 'bg-blue-400'}`}></span>
+                                {line.description}
+                                {isTraceable && (
+                                    <ScanSearch className={`ml-1.5 h-3 w-3 shrink-0 transition-colors ${isActive ? 'text-amber-600' : 'text-slate-300 group-hover:text-slate-500'}`} />
+                                )}
                             </TableCell>
-                        ))}
-                    </TableRow>
-                ))}
+                            <TableCell className="py-1.5 text-right">
+                                {(line.notes && line.notes.length > 0) ? (
+                                    <div className="flex justify-end gap-1 flex-wrap">
+                                        {line.notes?.map(n => (
+                                            <span key={`n-${n}`} className="bg-yellow-50 text-yellow-700 px-1.5 rounded border border-yellow-200 text-[10px] shadow-sm">{n}</span>
+                                        ))}
+                                    </div>
+                                ) : null}
+                            </TableCell>
+                            {line.periodValues.map((val, idx) => (
+                                <TableCell key={idx} className={`py-1.5 text-right font-mono text-xs border-l border-slate-100 ${isActive ? 'text-amber-700 font-semibold' : 'text-slate-500'}`}>
+                                    {val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                                </TableCell>
+                            ))}
+                        </TableRow>
+                    );
+                })}
             </Fragment>
         );
     };

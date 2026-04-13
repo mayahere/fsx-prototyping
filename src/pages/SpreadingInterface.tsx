@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -13,7 +13,7 @@ import {
   Settings
 } from 'lucide-react';
 import { SuggestionPanel } from '../components/SuggestionPanel';
-import { SpreadingTable, SpreadingRowItem } from '../components/SpreadingTable';
+import { SpreadingTable, SpreadingRowItem, PdfLocation } from '../components/SpreadingTable';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Select } from '../components/ui/Select';
@@ -43,6 +43,9 @@ export function SpreadingInterface({ mode = 'spreading' }: SpreadingInterfacePro
   const [suggestions, setSuggestions] = useState<AiSuggestion[]>(() => 
     mockSuggestions
   );
+
+  const [activeHighlight, setActiveHighlight] = useState<{ lineId: string; location: PdfLocation } | null>(null);
+  const pdfScrollRef = useRef<HTMLDivElement>(null);
 
   const [isConfigOpen, setIsConfigOpen] = useState(false);
   const [balanceStatus, setBalanceStatus] = useState<'matched' | 'unmatched'>('unmatched');
@@ -267,9 +270,26 @@ export function SpreadingInterface({ mode = 'spreading' }: SpreadingInterfacePro
                  </div>
              </div>
              {/* PDF Mock Content */}
-             <div className="flex-1 overflow-auto p-8 flex justify-center bg-slate-200/50">
+             <div ref={pdfScrollRef} className="flex-1 overflow-auto p-8 flex justify-center bg-slate-200/50">
                   <div className="bg-white shadow-lg w-full max-w-[800px] min-h-[1000px] border border-slate-200 relative">
                       <img src={pdfPreviewImage} alt="Financial Statements 2024" className="w-full h-auto" />
+                      {/* Traceability highlight overlay */}
+                      {activeHighlight && (
+                          <div
+                              key={activeHighlight.lineId}
+                              className="absolute pointer-events-none animate-pulse"
+                              style={{
+                                  top: `${activeHighlight.location.top}%`,
+                                  left: `${activeHighlight.location.left}%`,
+                                  width: `${activeHighlight.location.width}%`,
+                                  height: `${activeHighlight.location.height}%`,
+                                  backgroundColor: 'rgba(251, 191, 36, 0.35)',
+                                  border: '1.5px solid rgba(217, 119, 6, 0.7)',
+                                  borderRadius: '2px',
+                                  boxShadow: '0 0 0 3px rgba(251, 191, 36, 0.15)',
+                              }}
+                          />
+                      )}
                   </div>
              </div>
          </div>
@@ -334,7 +354,18 @@ export function SpreadingInterface({ mode = 'spreading' }: SpreadingInterfacePro
                  </div>
 
                  <div className="flex-1 overflow-auto">
-                     <SpreadingTable data={spreadingData} onToggleExpand={handleToggleExpand} />
+                     <SpreadingTable
+                         data={spreadingData}
+                         onToggleExpand={handleToggleExpand}
+                         activeHighlightId={activeHighlight?.lineId ?? null}
+                         onSourceLineClick={(lineId, location) => {
+                             setActiveHighlight(prev =>
+                                 prev?.lineId === lineId ? null : { lineId, location }
+                             );
+                             // Scroll PDF pane to top so highlight is visible
+                             pdfScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                         }}
+                     />
                  </div>
              </div>
 

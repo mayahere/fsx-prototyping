@@ -1091,28 +1091,32 @@ export const mockSpreadingData = [
             description: 'Cash and Cash Equivalents',
             periodValues: [120, 135, 90, 150],
             match: 98,
-            notes: [12]
+            notes: [12],
+            pdfLocation: { top: 20.5, left: 3, width: 94, height: 2.8 }
           },
           {
             id: 'ITEM-003',
             description: 'Accounts Receivable',
             periodValues: [200, 215, 230, 225],
             match: 95,
-            notes: [14]
+            notes: [14],
+            pdfLocation: { top: 24.2, left: 3, width: 94, height: 2.8 }
           },
           {
             id: 'ITEM-004',
             description: 'Inventory',
             periodValues: [180, 175, 190, 185],
             match: 95,
-            notes: [14]
+            notes: [14],
+            pdfLocation: { top: 27.9, left: 3, width: 94, height: 2.8 }
           },
           {
             id: 'ITEM-005',
             description: 'Prepaid Expenses',
             periodValues: [25, 28, 30, 29],
             match: 95,
-            notes: [14]
+            notes: [14],
+            pdfLocation: { top: 31.6, left: 3, width: 94, height: 2.8 }
           }
         ]
       },
@@ -1127,21 +1131,24 @@ export const mockSpreadingData = [
             description: 'Property, Plant & Equipment (Net)',
             periodValues: [500, 490, 480, 470],
             match: 98,
-            notes: [12]
+            notes: [12],
+            pdfLocation: { top: 41.5, left: 3, width: 94, height: 2.8 }
           },
           {
             id: 'ITEM-008',
             description: 'Intangible Assets',
             periodValues: [150, 148, 145, 142],
             match: 95,
-            notes: [14]
+            notes: [14],
+            pdfLocation: { top: 45.2, left: 3, width: 94, height: 2.8 }
           },
           {
             id: 'ITEM-009',
             description: 'Other Non-Current Assets',
             periodValues: [75, 76, 78, 80],
             match: 95,
-            notes: [14]
+            notes: [14],
+            pdfLocation: { top: 48.9, left: 3, width: 94, height: 2.8 }
           }
         ]
       }
@@ -1170,21 +1177,24 @@ export const mockSpreadingData = [
                 description: 'Accounts Payable',
                 periodValues: [160, 170, 165, 180],
                 match: 99,
-                notes: [16]
+                notes: [16],
+                pdfLocation: { top: 61.0, left: 3, width: 94, height: 2.8 }
               },
               {
-                id: 'ITEM-L005', // New ID
+                id: 'ITEM-L005',
                 description: 'Short-Term Debt',
                 periodValues: [90, 85, 120, 95],
                 match: 95,
-                notes: [17]
+                notes: [17],
+                pdfLocation: { top: 64.7, left: 3, width: 94, height: 2.8 }
               },
               {
                 id: 'ITEM-L003',
                 description: 'Accrued Expenses',
                 periodValues: [70, 72, 75, 78],
                 match: 96,
-                notes: [18]
+                notes: [18],
+                pdfLocation: { top: 68.4, left: 3, width: 94, height: 2.8 }
               }
             ]
           },
@@ -1203,7 +1213,8 @@ export const mockSpreadingData = [
             // I will make them separate subRows for structure.
             periodValues: [450, 460, 455, 440],
             sourceLines: [{
-              id: 'src-ltd', description: 'Long-Term Debt', periodValues: [450, 460, 455, 440], match: 100
+              id: 'src-ltd', description: 'Long-Term Debt', periodValues: [450, 460, 455, 440], match: 100,
+              pdfLocation: { top: 76.5, left: 3, width: 94, height: 2.8 }
             }]
           },
           {
@@ -1211,7 +1222,8 @@ export const mockSpreadingData = [
             account: 'Deferred Tax Liabilities',
             periodValues: [85, 86, 88, 90],
             sourceLines: [{
-              id: 'src-dtl', description: 'Deferred Tax Liabilities', periodValues: [85, 86, 88, 90], match: 98
+              id: 'src-dtl', description: 'Deferred Tax Liabilities', periodValues: [85, 86, 88, 90], match: 98,
+              pdfLocation: { top: 80.2, left: 3, width: 94, height: 2.8 }
             }]
           }
         ]
@@ -1227,21 +1239,24 @@ export const mockSpreadingData = [
             description: 'Common Stock',
             periodValues: [300, 300, 300, 300],
             match: 100,
-            notes: [20]
+            notes: [20],
+            pdfLocation: { top: 88.5, left: 3, width: 94, height: 2.8 }
           },
           {
             id: 'ITEM-E003',
             description: 'Retained Earnings',
             periodValues: [95, 94, 70, 120],
             match: 98,
-            notes: [21]
+            notes: [21],
+            pdfLocation: { top: 92.2, left: 3, width: 94, height: 2.8 }
           },
           {
-            id: 'ITEM-E004', // New
+            id: 'ITEM-E004',
             description: 'Accumulated OCI',
             periodValues: [0, 0, -30, -22],
             match: 90,
-            notes: [22]
+            notes: [22],
+            pdfLocation: { top: 95.9, left: 3, width: 94, height: 2.8 }
           }
         ]
       }
