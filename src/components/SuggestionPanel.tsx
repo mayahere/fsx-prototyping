@@ -1,6 +1,6 @@
 import React from 'react';
-import { Sparkles, Check, X, ChevronUp, ChevronDown, Info } from 'lucide-react';
-import { AiSuggestion } from '../types';
+import { Sparkles, Check, X, ChevronUp, ChevronDown, Info, ScanSearch } from 'lucide-react';
+import { AiSuggestion, PdfLocation } from '../types';
 import { Badge } from './ui/Badge';
 import { Tooltip } from './ui/Tooltip';
 import { spreadingRules } from '../utils/mockData';
@@ -18,6 +18,8 @@ interface SuggestionPanelProps {
   onSuggestionGenerated?: (suggestion: any) => void;
   mode?: 'drawer' | 'embedded';
   view?: 'grid' | 'table';
+  onSourceLineClick?: (id: string, location: PdfLocation) => void;
+  activeHighlightId?: string | null;
 }
 
 export function SuggestionPanel({
@@ -29,7 +31,9 @@ export function SuggestionPanel({
   onUpdateSuggestion,
   onSuggestionGenerated,
   mode = 'drawer',
-  view = 'grid'
+  view = 'grid',
+  onSourceLineClick,
+  activeHighlightId,
 }: SuggestionPanelProps) {
   const [editingState, setEditingState] = React.useState<{ id: string; field: string; value: string | number } | null>(null);
   const [activeView, setActiveView] = React.useState<'table' | 'chat'>('table');
@@ -152,10 +156,12 @@ export function SuggestionPanel({
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     {suggestions.map((suggestion) => {
       const ruleName = getRuleName(suggestion.appliedRuleId || '');
+      const isActive = suggestion.id === activeHighlightId;
+      const isTraceable = !!suggestion.pdfLocation;
       return (
         <div
           key={suggestion.id}
-          className="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-300">
+          className={`p-4 rounded-lg border shadow-sm flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-300 ${isActive ? 'bg-amber-50 border-amber-200' : 'bg-white border-slate-200'}`}>
 
           <div className="flex justify-between items-start mb-3">
             <Badge
@@ -192,25 +198,36 @@ export function SuggestionPanel({
               <p className="text-xs text-slate-500 uppercase tracking-wider">
                 Source Line
               </p>
-              <div 
-                className="font-medium text-slate-900 cursor-pointer hover:bg-slate-50 rounded px-1 -ml-1"
-                onDoubleClick={() => handleEditClick(suggestion.id, 'sourceLine', suggestion.sourceLine)}
-              >
-                 {editingState?.id === suggestion.id && editingState.field === 'sourceLine' ? (
-                    <input 
-                        autoFocus
-                        className="w-full text-sm border border-blue-500 rounded px-1"
-                        value={editingState.value}
-                        onChange={handleEditChange}
-                        onBlur={() => handleEditSave(suggestion.id, 'sourceLine')}
-                        onKeyDown={(e) => handleKeyDown(e, suggestion.id, 'sourceLine')}
-                    />
-                 ) : (
-                     <span className={suggestion.editedFields?.includes('sourceLine') ? "text-blue-600 font-semibold" : ""}>
-                         {suggestion.sourceLine}
-                         {suggestion.editedFields?.includes('sourceLine') && <span className="ml-0.5 text-[8px] align-top text-blue-500">●</span>}
-                     </span>
-                 )}
+              <div className="flex items-center gap-1.5">
+                <div
+                  className="flex-1 font-medium text-slate-900 cursor-pointer hover:bg-slate-50 rounded px-1 -ml-1"
+                  onDoubleClick={() => handleEditClick(suggestion.id, 'sourceLine', suggestion.sourceLine)}
+                >
+                   {editingState?.id === suggestion.id && editingState.field === 'sourceLine' ? (
+                      <input
+                          autoFocus
+                          className="w-full text-sm border border-blue-500 rounded px-1"
+                          value={editingState.value}
+                          onChange={handleEditChange}
+                          onBlur={() => handleEditSave(suggestion.id, 'sourceLine')}
+                          onKeyDown={(e) => handleKeyDown(e, suggestion.id, 'sourceLine')}
+                      />
+                   ) : (
+                       <span className={`${isActive ? 'text-amber-700' : ''} ${suggestion.editedFields?.includes('sourceLine') ? 'text-blue-600 font-semibold' : ''}`}>
+                           {suggestion.sourceLine}
+                           {suggestion.editedFields?.includes('sourceLine') && <span className="ml-0.5 text-[8px] align-top text-blue-500">●</span>}
+                       </span>
+                   )}
+                </div>
+                {isTraceable && (
+                    <button
+                        title="Trace in PDF"
+                        className={`shrink-0 p-1 rounded transition-colors ${isActive ? 'text-amber-600 bg-amber-100' : 'text-slate-300 hover:text-slate-600 hover:bg-slate-100'}`}
+                        onClick={() => onSourceLineClick?.(suggestion.id, suggestion.pdfLocation!)}
+                    >
+                        <ScanSearch className="h-3.5 w-3.5" />
+                    </button>
+                )}
               </div>
             </div>
             <div className="flex justify-center text-slate-300">
@@ -321,11 +338,17 @@ export function SuggestionPanel({
                     </tr>
                 </thead>
                 <tbody>
-                    {suggestions.map((suggestion, idx) => (
-                        <tr key={suggestion.id} className="bg-white border-b border-slate-100 hover:bg-slate-50">
+                    {suggestions.map((suggestion, idx) => {
+                        const isActive = suggestion.id === activeHighlightId;
+                        const isTraceable = !!suggestion.pdfLocation;
+                        return (
+                        <tr
+                            key={suggestion.id}
+                            className={`border-b border-slate-100 transition-colors ${isActive ? 'bg-amber-50 hover:bg-amber-100/70' : 'bg-white hover:bg-slate-50'}`}
+                        >
                             <td className="px-4 py-3 text-center text-slate-400 text-xs">{idx + 1}</td>
-                            <td 
-                                className="px-4 py-3 font-semibold text-slate-700 text-xs cursor-pointer hover:bg-slate-100"
+                            <td
+                                className="px-4 py-3 text-xs"
                                 onDoubleClick={() => handleEditClick(suggestion.id, 'sourceLine', suggestion.sourceLine)}
                             >
                                 {editingState?.id === suggestion.id && editingState.field === 'sourceLine' ? (
@@ -338,10 +361,24 @@ export function SuggestionPanel({
                                         onKeyDown={(e) => handleKeyDown(e, suggestion.id, 'sourceLine')}
                                     />
                                 ) : (
-                                    <span className={suggestion.editedFields?.includes('sourceLine') ? "text-blue-600 font-semibold" : ""}>
-                                        {suggestion.sourceLine}
-                                        {suggestion.editedFields?.includes('sourceLine') && <span className="ml-0.5 text-[8px] align-top text-blue-500">●</span>}
-                                    </span>
+                                    <div className="flex items-center gap-1.5 group/trace">
+                                        <span className={`font-semibold ${isActive ? 'text-amber-700' : 'text-slate-700'} ${suggestion.editedFields?.includes('sourceLine') ? 'text-blue-600' : ''}`}>
+                                            {suggestion.sourceLine}
+                                            {suggestion.editedFields?.includes('sourceLine') && <span className="ml-0.5 text-[8px] align-top text-blue-500">●</span>}
+                                        </span>
+                                        {isTraceable && (
+                                            <button
+                                                title="Trace in PDF"
+                                                className={`shrink-0 p-0.5 rounded transition-colors ${isActive ? 'text-amber-600 bg-amber-100' : 'text-slate-300 hover:text-slate-600 hover:bg-slate-100'}`}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    onSourceLineClick?.(suggestion.id, suggestion.pdfLocation!);
+                                                }}
+                                            >
+                                                <ScanSearch className="h-3 w-3" />
+                                            </button>
+                                        )}
+                                    </div>
                                 )}
                             </td>
                             <td 
@@ -427,7 +464,8 @@ export function SuggestionPanel({
                                 </div>
                             </td>
                         </tr>
-                    ))}
+                    );
+                    })}
                 </tbody>
             </table>
         </div>
