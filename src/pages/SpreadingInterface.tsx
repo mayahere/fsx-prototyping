@@ -173,6 +173,17 @@ export function SpreadingInterface({ mode = 'spreading' }: SpreadingInterfacePro
     setIsConfigOpen(false);
   };
 
+  const handleTraceClick = (lineId: string, location: PdfLocation) => {
+    setActiveHighlight(prev => prev?.lineId === lineId ? null : { lineId, location });
+    // Scroll the PDF pane so the highlighted row is roughly centred vertically
+    const scrollEl = pdfScrollRef.current;
+    if (!scrollEl) return;
+    const img = scrollEl.querySelector('img');
+    if (!img) return;
+    const target = (location.top / 100) * img.offsetHeight - scrollEl.clientHeight * 0.35;
+    scrollEl.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  };
+
 
   const handleUpdateSuggestion = (id: string, updates: Partial<any>) => {
       setSuggestions(prev => prev.map(s => {
@@ -358,13 +369,7 @@ export function SpreadingInterface({ mode = 'spreading' }: SpreadingInterfacePro
                          data={spreadingData}
                          onToggleExpand={handleToggleExpand}
                          activeHighlightId={activeHighlight?.lineId ?? null}
-                         onSourceLineClick={(lineId, location) => {
-                             setActiveHighlight(prev =>
-                                 prev?.lineId === lineId ? null : { lineId, location }
-                             );
-                             // Scroll PDF pane to top so highlight is visible
-                             pdfScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-                         }}
+                         onSourceLineClick={handleTraceClick}
                      />
                  </div>
              </div>
@@ -383,6 +388,8 @@ export function SpreadingInterface({ mode = 'spreading' }: SpreadingInterfacePro
                 onReject={handleRejectSuggestion}
                 onUpdateSuggestion={handleUpdateSuggestion}
                 onSuggestionGenerated={handleAiSuggestion}
+                activeHighlightId={activeHighlight?.lineId ?? null}
+                onSourceLineClick={handleTraceClick}
              />
          </div>
       </div>

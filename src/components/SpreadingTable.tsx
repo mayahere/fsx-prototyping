@@ -8,13 +8,8 @@ import {
     TableHeader,
     TableRow,
 } from './ui/Table';
-
-export interface PdfLocation {
-    top: number;    // % from top of image
-    left: number;   // % from left of image
-    width: number;  // % width of image
-    height: number; // % height of image
-}
+import { PdfLocation } from '../types';
+export type { PdfLocation };
 
 interface SpreadingSourceLine {
     id: string;

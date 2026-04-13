@@ -536,8 +536,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [12, 14],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning:
-      'Matched "Cash" pattern'
+    reasoning: 'Matched "Cash" pattern',
+    pdfLocation: { top: 18.8, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's1-b',
@@ -548,8 +548,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [12],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning:
-      'Matched "Investments" keyword in source line.'
+    reasoning: 'Matched "Investments" keyword in source line.',
+    pdfLocation: { top: 22.5, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's2',
@@ -560,8 +560,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [18, 19],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning:
-      'Matched "Property" pattern'
+    reasoning: 'Matched "Property" pattern',
+    pdfLocation: { top: 39.8, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's2-b',
@@ -572,8 +572,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [19],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning:
-      'Standard mapping for Intangibles.'
+    reasoning: 'Standard mapping for Intangibles.',
+    pdfLocation: { top: 43.5, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's3',
@@ -584,8 +584,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [25],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning:
-      'Matched "Deposits" pattern'
+    reasoning: 'Matched "Deposits" pattern',
+    pdfLocation: { top: 47.2, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's4',
@@ -596,8 +596,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [27],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning:
-      'Matched "Inventory" pattern'
+    reasoning: 'Matched "Inventory" pattern',
+    pdfLocation: { top: 26.2, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's5',
@@ -608,7 +608,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [28, 29],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning: 'CIP is a non-current asset.'
+    reasoning: 'CIP is a non-current asset.',
+    pdfLocation: { top: 50.9, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's8',
@@ -619,7 +620,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [32],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning: 'Standard liability mapping.'
+    reasoning: 'Standard liability mapping.',
+    pdfLocation: { top: 72.1, left: 3, width: 94, height: 2.8 }
   },
   {
     id: 's9',
@@ -630,7 +632,8 @@ export const mockSuggestions: AiSuggestion[] = [
     notes: [35],
     status: 'pending',
     appliedRuleId: 'Auto',
-    reasoning: 'Equity component match.'
+    reasoning: 'Equity component match.',
+    pdfLocation: { top: 86.8, left: 3, width: 94, height: 2.8 }
   }
 ];
 

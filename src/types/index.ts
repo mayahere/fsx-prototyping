@@ -1,3 +1,10 @@
+export interface PdfLocation {
+  top: number;    // % from top of image
+  left: number;   // % from left of image
+  width: number;  // % width of image
+  height: number; // % height of image
+}
+
 export type AnalysisStatus =
   'draft' |
   'pending_review' |
@@ -185,13 +192,14 @@ export interface AiSuggestion {
   sourceLine: string;
   targetAccount: string;
   confidence: number;
-  periodValues: number[]; // NEW: Q1-Q4 values
-  notes?: number[]; // NEW: Note numbers
+  periodValues: number[];
+  notes?: number[];
+  pdfLocation?: PdfLocation;
   status: 'pending' | 'accepted' | 'rejected';
   appliedRuleId?: string;
   reasoning?: string;
-  mappingLayers?: MappingLayer; // NEW: Show three-layer mapping
-  editedFields?: string[]; // NEW: Track edited fields for inline editing
+  mappingLayers?: MappingLayer;
+  editedFields?: string[];
 }
 
 export interface GridRow {
